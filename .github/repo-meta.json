@@ -1,0 +1,27 @@
+{
+  "description": "Compliance Manager Agent: AI compliance tracking agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "compliance",
+    "grc",
+    "regulatory-compliance",
+    "compliance-calendar",
+    "audit-evidence",
+    "privacy",
+    "data-protection",
+    "risk-management",
+    "legal-ops",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "compliance-manager-agent",
+  "description": "An AI compliance manager for a software company. Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review. Not legal advice. Use it for a compliance calendar, a DSAR, breach notification timing, a launch readiness check or questions like which rules (GDPR, DPDP) may apply. Also use to check the legal pages a launch needs.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "compliance-manager-agent",
+      "source": "./",
+      "description": "An AI compliance manager for a software company. Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review. Not legal advice. Use it for a compliance calendar, a DSAR, breach notification timing, a launch readiness check or questions like which rules (GDPR, DPDP) may apply. Also use to check the legal pages a launch needs."
+    }
+  ]
+}
