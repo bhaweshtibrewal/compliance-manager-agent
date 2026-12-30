@@ -127,27 +127,27 @@
 <line x1="1032.0" y1="50.9" x2="1056.7" y2="275.3" stroke="#475569" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="744.2" y1="281.3" x2="776.2" y2="222.6" stroke="#475569" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="744.2" y1="281.3" x2="830.1" y2="249.5" stroke="#475569" stroke-opacity="0.4" stroke-width="1.2"/>
-<circle cx="733.9" cy="166.2" r="20" fill="url(#halo)"/>
+<circle cx="733.9" cy="166.2" r="20" fill="#475569" fill-opacity=".14"/>
 <circle cx="733.9" cy="166.2" r="4.2" fill="#475569"/>
-<circle cx="733.9" cy="166.2" r="9" fill="none" stroke="#475569" stroke-opacity=".45"/>
-<circle cx="830.1" cy="249.5" r="20" fill="url(#halo)"/>
+<circle cx="733.9" cy="166.2" r="9" fill="none" stroke="#475569" stroke-opacity=".5"/>
+<circle cx="830.1" cy="249.5" r="20" fill="#475569" fill-opacity=".14"/>
 <circle cx="830.1" cy="249.5" r="4.2" fill="#475569"/>
-<circle cx="830.1" cy="249.5" r="9" fill="none" stroke="#475569" stroke-opacity=".45"/>
-<circle cx="1056.7" cy="275.3" r="20" fill="url(#halo)"/>
+<circle cx="830.1" cy="249.5" r="9" fill="none" stroke="#475569" stroke-opacity=".5"/>
+<circle cx="1056.7" cy="275.3" r="20" fill="#475569" fill-opacity=".14"/>
 <circle cx="1056.7" cy="275.3" r="4.2" fill="#475569"/>
-<circle cx="1056.7" cy="275.3" r="9" fill="none" stroke="#475569" stroke-opacity=".45"/>
-<circle cx="1161.9" cy="224.0" r="20" fill="url(#halo)"/>
+<circle cx="1056.7" cy="275.3" r="9" fill="none" stroke="#475569" stroke-opacity=".5"/>
+<circle cx="1161.9" cy="224.0" r="20" fill="#475569" fill-opacity=".14"/>
 <circle cx="1161.9" cy="224.0" r="4.2" fill="#475569"/>
-<circle cx="1161.9" cy="224.0" r="9" fill="none" stroke="#475569" stroke-opacity=".45"/>
-<circle cx="776.2" cy="222.6" r="20" fill="url(#halo)"/>
+<circle cx="1161.9" cy="224.0" r="9" fill="none" stroke="#475569" stroke-opacity=".5"/>
+<circle cx="776.2" cy="222.6" r="20" fill="#475569" fill-opacity=".14"/>
 <circle cx="776.2" cy="222.6" r="4.2" fill="#475569"/>
-<circle cx="776.2" cy="222.6" r="9" fill="none" stroke="#475569" stroke-opacity=".45"/>
-<circle cx="1032.0" cy="50.9" r="20" fill="url(#halo)"/>
+<circle cx="776.2" cy="222.6" r="9" fill="none" stroke="#475569" stroke-opacity=".5"/>
+<circle cx="1032.0" cy="50.9" r="20" fill="#475569" fill-opacity=".14"/>
 <circle cx="1032.0" cy="50.9" r="4.2" fill="#475569"/>
-<circle cx="1032.0" cy="50.9" r="9" fill="none" stroke="#475569" stroke-opacity=".45"/>
-<circle cx="744.2" cy="281.3" r="20" fill="url(#halo)"/>
+<circle cx="1032.0" cy="50.9" r="9" fill="none" stroke="#475569" stroke-opacity=".5"/>
+<circle cx="744.2" cy="281.3" r="20" fill="#475569" fill-opacity=".14"/>
 <circle cx="744.2" cy="281.3" r="4.2" fill="#475569"/>
-<circle cx="744.2" cy="281.3" r="9" fill="none" stroke="#475569" stroke-opacity=".45"/>
+<circle cx="744.2" cy="281.3" r="9" fill="none" stroke="#475569" stroke-opacity=".5"/>
 <circle cx="1111.0" cy="283.5" r="1.0" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="674.4" cy="357.7" r="0.6" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="590.9" cy="146.2" r="0.6" fill="#7A766E" fill-opacity=".5"/>
@@ -211,9 +211,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
-<rect x="56" y="52" width="269" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
+<rect x="56" y="52" width="395" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#475569"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">XTARVRSE SKILLS  ·  LEGAL</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  AI AGENT  ·  LEGAL</text>
 <text x="53" y="187" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.6" fill="#0E0E11">Compliance Manager Agent</text>
 <text x="56" y="233" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">A calendar of legal duties with clocks, evidence and owners</text>
 <rect x="56.5" y="303.5" width="594" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>
