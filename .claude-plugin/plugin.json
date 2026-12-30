@@ -1,7 +1,7 @@
 {
   "name": "compliance-manager-agent",
   "description": "Use when a legal duty has a deadline: a user asks for a copy of their data, an API key may have leaked, you go live tomorrow or you launch next week and need the legal pages. Also for building a compliance calendar and for the weekly duties review. Turns a start time and the duration you confirmed into exact deadlines in two time zones with an earlier internal target, keeps a privacy request log without names and checks launch readiness. It supports your lawyer and is not legal advice. Not for drafting the legal documents or choosing the legal position (use head-of-legal-agent) or contract clauses (use contracts-manager-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
