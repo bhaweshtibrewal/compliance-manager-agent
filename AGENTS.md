@@ -69,8 +69,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `compliance-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/compliance-manager-agent and opens a pull request that adds the
-  text to `skills/compliance-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/compliance-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
@@ -84,4 +84,4 @@ paths or secrets.
 - No personal data in logs or chat tools.
 - Shipped-status discipline for public claims: pages may describe the complete product, but each feature carries a status (Live or Rolling out) from one status file that flips without page edits. Charge only for Live features. Never claim support for a runtime or stack that has not been tested; name tested examples only.
 
-Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills
+Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents

@@ -1,13 +1,13 @@
 ---
 name: compliance-manager-agent
 description: >-
-  An AI compliance manager for a software company. Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review. Not legal advice. Use it for a compliance calendar, a DSAR, breach notification timing, a launch readiness check or questions like which rules (GDPR, DPDP) may apply. Also use to check the legal pages a launch needs.
+  Use when a legal duty has a deadline: a user asks for a copy of their data, an API key may have leaked, you go live tomorrow or you launch next week and need the legal pages. Also for building a compliance calendar and for the weekly duties review. Turns a start time and the duration you confirmed into exact deadlines in two time zones with an earlier internal target, keeps a privacy request log without names and checks launch readiness. It supports your lawyer and is not legal advice. Not for drafting the legal documents or choosing the legal position (use head-of-legal-agent) or contract clauses (use contracts-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/compliance-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Compliance Manager Agent
@@ -215,8 +215,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `compliance-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/compliance-manager-agent and opens a pull request that adds the
-  text to `skills/compliance-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/compliance-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

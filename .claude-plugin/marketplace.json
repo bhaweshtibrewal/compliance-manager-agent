@@ -1,6 +1,6 @@
 {
   "name": "compliance-manager-agent",
-  "description": "An AI compliance manager for a software company. Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review. Not legal advice. Use it for a compliance calendar, a DSAR, breach notification timing, a launch readiness check or questions like which rules (GDPR, DPDP) may apply. Also use to check the legal pages a launch needs.",
+  "description": "Use when a legal duty has a deadline: a user asks for a copy of their data, an API key may have leaked, you go live tomorrow or you launch next week and need the legal pages. Also for building a compliance calendar and for the weekly duties review. Turns a start time and the duration you confirmed into exact deadlines in two time zones with an earlier internal target, keeps a privacy request log without names and checks launch readiness. It supports your lawyer and is not legal advice. Not for drafting the legal documents or choosing the legal position (use head-of-legal-agent) or contract clauses (use contracts-manager-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "compliance-manager-agent",
       "source": "./",
-      "description": "An AI compliance manager for a software company. Builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a privacy request log with identity checks, collects evidence, names gaps with owners and runs the weekly duties review. Not legal advice. Use it for a compliance calendar, a DSAR, breach notification timing, a launch readiness check or questions like which rules (GDPR, DPDP) may apply. Also use to check the legal pages a launch needs."
+      "description": "Use when a legal duty has a deadline: a user asks for a copy of their data, an API key may have leaked, you go live tomorrow or you launch next week and need the legal pages. Also for building a compliance calendar and for the weekly duties review. Turns a start time and the duration you confirmed into exact deadlines in two time zones with an earlier internal target, keeps a privacy request log without names and checks launch readiness. It supports your lawyer and is not legal advice. Not for drafting the legal documents or choosing the legal position (use head-of-legal-agent) or contract clauses (use contracts-manager-agent)."
     }
   ]
 }
