@@ -2,6 +2,12 @@
 
 All notable changes to Compliance manager are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Compliance Manager: see your legal deadlines before they pass". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `references/clock-table.md`. Time limits for a breach, an access request, a deletion and an opt-out in the EU, UK, India, California and
