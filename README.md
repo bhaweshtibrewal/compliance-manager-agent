@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Compliance Manager Agent: A calendar of legal duties with clocks, evidence and owners. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Compliance Manager Agent: When a legal clock starts, know every deadline and who must act by when. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Compliance Manager Agent: AI compliance tracking agent
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of clock.py: a clock started at 14:05 gives a 72 hour and a 30 day deadline, and the 30 day one crosses the clock change." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of clock.py: a leak noticed at 14:05 gives a 6 hour deadline in India, 72 hours in the EU and 30 days in California, each with its rule." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,17 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>The first hour, in order</h3>
+
+<img align="right" src="assets/row-1.svg" alt="The first hour, in order: quoted from the worked example" width="470">
+
+You get what to do now and what decides the rest.
+
+<br clear="all">
+
 <h3>A clock for one access request</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A clock for one access request: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="A clock for one access request: quoted from the worked example" width="470">
 
 It logs the request without a name, finds the deadline and plans an earlier target.
 
@@ -33,17 +41,9 @@ It logs the request without a name, finds the deadline and plans an earlier targ
 
 <h3>Evidence for every step</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Evidence for every step: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="Evidence for every step: quoted from the worked example" width="470">
 
 Each step records what proves it happened, such as the sent message time or the job log id.
-
-<br clear="all">
-
-<h3>Nothing slips past the weekly review</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Nothing slips past the weekly review: quoted from the worked example" width="470">
-
-The weekly pass shows what is closed and which clocks are still open.
 
 <br clear="all">
 
@@ -70,22 +70,16 @@ It drafts and files. A person sends.
 <details>
 <summary><b>Repeat the runs on this page</b></summary>
 
-The terminal picture is a captured run of the files in this repo with long lines wrapped. The block at the top is shortened. To repeat them:
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/compliance-manager-agent
-cd compliance-manager-agent
-python3 skills/compliance-manager-agent/scripts/clock.py --start "2026/03/04 14:05" --tz Europe/London 72h 30d
-python3 skills/compliance-manager-agent/scripts/clock.py --start "2026/03/04 14:05" --tz Europe/London --event breach --regimes eu,in,ca
+cd compliance-manager-agent/skills/compliance-manager-agent
+python3 scripts/clock.py --start "2026/03/04 14:05" --tz Europe/London --event breach --regimes eu,in,ca | head -16
 ```
 
 </details>
-
-## What the script does not do
-
-`clock.py` has time limits for the EU, the UK, India, California and Australia, each with the rule, the link and the date it was read. What we could
-not read at the source is marked in the output. It does not know whether a rule applies to you, holidays or what you promised in
-your contracts. General information, not legal advice.
 
 ## Quick install
 
@@ -168,6 +162,17 @@ We may have leaked an API key at 14:05 London time. Which clocks start, and when
 Run the weekly duties review.
 We launch our public site next week. Check the legal pages, children's data and email unsubscribe. Then build the claim ledger.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`clock.py` has time limits for the EU, the UK, India, California and Australia, each with the rule, the link and the date it was read. What we could
+not read at the source is marked in the output. It does not know whether a rule applies to you, holidays or what you promised in
+your contracts. General information, not legal advice.
 
 </details>
 
