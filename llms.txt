@@ -1,6 +1,6 @@
 # Compliance Manager Agent
 
-> Compliance Manager Agent: AI compliance tracking agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds the compliance calendar, starts and tracks legal clocks such as GDPR breach notification and data subject request (DSAR) deadlines with a time-zone safe deadline script, keeps a. Free under Apache-2.0.
+> Compliance Manager Agent: AI compliance tracking agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. When a legal clock starts, know every deadline and who must act by when. Has a table of time limits for the EU, UK, India, California and Australia (rule, link, date read). Has a script that turns an event into exact deadlines in two time zones with an earlier internal target. Free under Apache-2.0.
 
 Compliance Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/compliance-manager-agent. Apache-2.0. See NOTICE.
