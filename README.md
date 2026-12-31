@@ -19,20 +19,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Compliance Manager Agent** is a free, open-source AI agent skill. It keeps a calendar of legal duties, starts clocks the moment an event occurs, files evidence and names gaps with owners. Not legal advice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
-
-**"I may have leaked a key at 14:05." How long do you have, and whom do you tell?** Time limits for the EU, UK, India, California and Australia come
-with the rule, the link and the date they were read. A small script turns them into hours on your clock:
-
-```text
-$ python3 scripts/clock.py --start "2026/03/04 14:05" --tz Europe/London --event breach --regimes eu,in,ca
-IN  6h  deadline Wed 04 Mar 2026 20:05 GMT | Wed 04 Mar 2026 20:05 UTC
-EU  72h  deadline Sat 07 Mar 2026 14:05 GMT | Sat 07 Mar 2026 14:05 UTC
-CA  30d  deadline Fri 03 Apr 2026 14:05 BST | Fri 03 Apr 2026 13:05 UTC
-```
-
-Shortened. What we could not read at the source is marked in the output. It does not know whether a rule applies to you, holidays or what you
-promised in your contracts. General information, not legal advice. Run it inside `skills/compliance-manager-agent/`.
+**Compliance Manager Agent** is a free, open-source AI agent skill. It turns a leak, an access request or a deletion into exact deadlines with the rule behind each, keeps a calendar of legal duties, files evidence and names gaps with owners. Not legal advice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
 
@@ -93,6 +80,12 @@ python3 skills/compliance-manager-agent/scripts/clock.py --start "2026/03/04 14:
 ```
 
 </details>
+
+## What the script does not do
+
+`clock.py` has time limits for the EU, the UK, India, California and Australia, each with the rule, the link and the date it was read. What we could
+not read at the source is marked in the output. It does not know whether a rule applies to you, holidays or what you promised in
+your contracts. General information, not legal advice.
 
 ## Quick install
 
