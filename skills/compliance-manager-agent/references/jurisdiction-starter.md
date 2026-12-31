@@ -3,6 +3,8 @@
 Not legal advice. Every row is `[verify]`. Timings change and depend on facts. Read the source and confirm with a
 qualified lawyer before you put a row in the calendar. Use this to ask the right first questions.
 
+Durations with article, link and date read are in `clock-table.md`. This page names more regimes and where to look for them.
+
 | Regime | Applies when (in general) | Common clocks to check | Source to read |
 |---|---|---|---|
 | EU GDPR `[verify]` | You offer services to people in the EU or monitor them | Breach to the regulator: 72 hours from awareness where there is risk. Access requests: one month, extendable in some cases | Official text: https://eur-lex.europa.eu/eli/reg/2016/679/oj |

@@ -5,7 +5,7 @@
 Compliance Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/compliance-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/compliance-manager-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 ## Use it with
@@ -28,6 +28,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/compliance-manager-
 - [worked-example.md](https://github.com/bhaweshtibrewal/compliance-manager-agent/blob/main/skills/compliance-manager-agent/references/worked-example.md): reference the skill loads on demand
 - [launch-legal-pages.md](https://github.com/bhaweshtibrewal/compliance-manager-agent/blob/main/skills/compliance-manager-agent/references/launch-legal-pages.md): reference the skill loads on demand
 - [clock.py](https://github.com/bhaweshtibrewal/compliance-manager-agent/blob/main/skills/compliance-manager-agent/scripts/clock.py): deadlines in UTC and local time, standard library only
+- [clock-table.md](https://github.com/bhaweshtibrewal/compliance-manager-agent/blob/main/skills/compliance-manager-agent/references/clock-table.md): reference the skill loads on demand
 
 ## Install
 

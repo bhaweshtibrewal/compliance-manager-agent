@@ -2,6 +2,18 @@
 
 All notable changes to Compliance manager are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `references/clock-table.md`. Time limits for a breach, an access request, a deletion and an opt-out in the EU, UK, India, California and
+  Australia, each with its rule, a link and whether we could read it at the source on 31 December 2026.
+- New: `clock.py --event breach --regimes eu,in` takes the durations from that table. `15b` counts business days.
+- Fixed: `clock.py --target 50` printed an internal target years after the deadline. A target outside 0 to 1 is refused now, in the
+  profile file too.
+- Fixed: a start like "31/01/2026 10:00" or "2:05 PM", or a zone like IST, ended in a page of error text. It says in one line what to write now.
+  A start without a time of day is refused, because it was read as midnight.
+- New: the worked example starts with a leaked key, with drafts for the regulator, the people and the lawyer.
+- Changed: a founder without a legal team is the default. `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/compliance-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/compliance-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -20,6 +20,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 </div>
 
 **Compliance Manager Agent** is a free, open-source AI agent skill. It keeps a calendar of legal duties, starts clocks the moment an event occurs, files evidence and names gaps with owners. Not legal advice. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+
+**"I may have leaked a key at 14:05." How long do you have, and whom do you tell?** Time limits for the EU, UK, India, California and Australia come
+with the rule, the link and the date they were read. A small script turns them into hours on your clock:
+
+```text
+$ python3 scripts/clock.py --start "2026/03/04 14:05" --tz Europe/London --event breach --regimes eu,in,ca
+IN  6h  deadline Wed 04 Mar 2026 20:05 GMT | Wed 04 Mar 2026 20:05 UTC
+EU  72h  deadline Sat 07 Mar 2026 14:05 GMT | Sat 07 Mar 2026 14:05 UTC
+CA  30d  deadline Fri 03 Apr 2026 14:05 BST | Fri 03 Apr 2026 13:05 UTC
+```
+
+Shortened. What we could not read at the source is marked in the output. It does not know whether a rule applies to you, holidays or what you
+promised in your contracts. General information, not legal advice. Run it inside `skills/compliance-manager-agent/`.
 
 ## What it does
 
@@ -52,33 +65,31 @@ The weekly pass shows what is closed and which clocks are still open.
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Compliance Manager agent makes sure every legal duty is met on time and can be proven. Not legal advice.
+The Compliance Manager agent helps when a legal clock is running, and before one starts. Not legal advice.
 
-1. **Which regimes may apply.** A starter table of common regimes and clocks, every row marked to verify.
-2. **Compliance calendar.** One row per duty with its source, trigger, owner and evidence.
-3. **Clocks.** The start time logged at once and every clock an event starts. Deadlines come
-   in UTC and local time from `clock.py`, with an internal target.
-4. **Privacy requests.** A request log, identity checks that ask for no more data than needed and tracked answers.
-5. **Evidence and gaps.** A duty counts as met only with proof. Every gap has an owner and a decision date.
-6. **Weekly review.** The next 30 days, open clocks and gaps by age.
-7. **Launch legal pages.** Which pages and notices a launch needs, children's data, the marketing unsubscribe and a
-   claim ledger where each legal claim is Verified, Unverified or Wrong. Pages stay drafts until a person signs.
-8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/compliance-manager-agent.md`, detects what it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+1. **Clock table.** How long, by which rule, with link and date read, for five places and four kinds of event.
+2. **Deadlines by script.** An event to a date and time in UTC and local time, with an earlier internal target.
+3. **The first hour.** Stop the harm, save the proof, find out which clocks are real.
+4. **Drafts with gaps.** For the regulator, for the people and one line for the lawyer.
+5. **Privacy requests.** A log without names, a check of who asks and the places to look.
+6. **Launch check.** What stops a launch and which legal pages follow from what the product does.
+7. **Calendar.** One row per duty with its rule and its proof.
+8. **The clocks people forget.** Your own contracts, your host and the weekend.
 
-Worked invented examples ship in `references/worked-example.md` and `references/clock-playbook.md`.
+It drafts and files. A person sends.
 
 </details>
 
 <details>
 <summary><b>Repeat the runs on this page</b></summary>
 
-Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
-wrapped. To repeat them:
+The terminal picture is a captured run of the files in this repo with long lines wrapped. The block at the top is shortened. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/compliance-manager-agent
 cd compliance-manager-agent
 python3 skills/compliance-manager-agent/scripts/clock.py --start "2026/03/04 14:05" --tz Europe/London 72h 30d
+python3 skills/compliance-manager-agent/scripts/clock.py --start "2026/03/04 14:05" --tz Europe/London --event breach --regimes eu,in,ca
 ```
 
 </details>
@@ -112,29 +123,30 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/compliance-manager-agent.md` (this role's answers). If they are missing it detects what it can from your project, asks at most
-5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
-defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
-name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you paste, before any question. Then the skill reads `.crew/profile.md` (shared by
+every crew member) and `.crew/compliance-manager-agent.md` if they exist, asks at most 3 short questions with defaults
+and offers to save the answers. They are where their users live, which time zone they work in and whether a customer
+contract promises a shorter time. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/compliance-manager-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/compliance-manager-agent/SKILL.md` plus 8 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is Markdown plus one standard-library Python script (`clock.py`) that runs only when you call it. No account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Every duty in the calendar names its source: the law, the regulator's rule or the company's own promise.
-- Write the time a clock started the moment you learn of it, in UTC and local time.
-- Count a duty as done only with proof on file: a timestamped message, a receipt from the other side or a passing test.
-- Name gaps plainly. Never paper over one. Never call the company "compliant".
-- Draft notices and replies. Never send them.
+- Write down the start of the clock first: time, zone, who noticed. In UTC and in local time.
+- A time limit has its rule, its link and the date it was read. Without them it is "not confirmed", also when you are sure.
+- Open the link before anybody acts on a row. Laws change after the date in the table.
+- "Not in the table" never means "no deadline".
+- The case where no clock starts is written down too, with the reason and the proof.
+- Done means proof on file: a sent message with its time, a receipt, a log.
+- Never call a company "compliant". Say what was done.
 
 </details>
 
@@ -305,6 +317,7 @@ CITATION.cff                      how to cite this repo
 ```bash
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
+python3 tests/run_all.py   # the tests: standard library only, no network
 gitleaks detect --source .
 pip install skills-ref && agentskills validate skills/compliance-manager-agent   # the skills-ref package installs agentskills
 ```

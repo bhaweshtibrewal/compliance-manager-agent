@@ -93,3 +93,80 @@ def test_runs_with_no_crew_folder_and_reads_profile():
             assert mod.main(["72h", "--start", "2026/03/04 14:05"]) == 0
         assert out2.getvalue() != out.getvalue(), "the profile time zone must change the local times"
     _in_temp_dir(body)
+
+
+# --- hard inputs and the table ----------------------------------------------------------------------------
+def _run(*args):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = ck.main([*args, "--profile", ""])
+    return code, buf.getvalue()
+
+
+START = ("--start", "2026/03/04 14:05", "--tz", "Europe/London")
+
+
+def test_a_target_that_is_not_a_share_is_refused():
+    for t in ("50", "0", "-1", "1.01", "nan"):
+        code, out = _run("72h", *START, f"--target={t}")
+        assert code == 2 and "NOTHING CALCULATED" in out and "deadline" not in out, (t, out)
+    assert _run("72h", *START, "--target", "1")[0] == 0
+
+
+def test_unclear_start_and_zone_give_one_line_and_no_traceback():
+    for start in ("31/01/2026 10:00", "2026/01/31 2:05 PM", "2026/01/31", "2026/13/01 10:00", "", "yesterday"):
+        code, out = _run("72h", "--start", start)
+        assert code == 2 and "24-hour" in out and out.count("\n") == 1, (start, out)
+    for tz in ("IST", "Mars/Base", "", "../etc"):
+        code, out = _run("72h", "--start", "2026/01/31 10:00", "--tz", tz)
+        assert (code == 2 and "Europe/London" in out) or tz == "IST" and code == 0, (tz, out)
+
+
+def test_a_bad_target_in_the_profile_is_refused_too():
+    def body(tmp):
+        import os
+        os.makedirs(".crew")
+        with open(".crew/profile.md", "w") as fh:
+            fh.write("internal_target: 50\n")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            assert ck.main(["72h", *START]) == 2
+    _in_temp_dir(body)
+
+
+def test_breach_in_the_eu_and_india_earliest_first():
+    code, out = _run("--event", "breach", "--regimes", "EU, in", *START)
+    assert code == 1
+    assert out.index("IN  6h  deadline Wed 04 Mar 2026 20:05 GMT") < out.index("EU  72h  deadline Sat 07 Mar 2026 14:05 GMT") < out.index("no fixed time")
+
+
+def test_business_days_skip_the_weekend():
+    code, out = _run("--event", "optout", "--regimes", "ca", *START)
+    assert code == 0 and "deadline Wed 25 Mar 2026" in out
+
+
+def test_a_place_or_event_that_is_not_there_is_never_silence():
+    assert _run("--event", "breach", "--regimes", "br", *START)[0] == 2
+    assert _run("--event", "fire", "--regimes", "eu", *START)[0] == 2
+    assert _run("--event", "breach", *START)[0] == 2 and _run(*START)[0] == 2
+    code, out = _run("--event", "access", "--regimes", "au", *START)
+    assert code == 1 and "NOT IN THE TABLE" in out
+
+
+def test_what_was_not_read_at_the_source_says_so():
+    for r, e in ck.RULES:
+        for what, dur, rule, link, seen in ck.RULES[(r, e)]:
+            assert ("NOT READ AT THE SOURCE" in _run("--event", e, "--regimes", r, *START)[1]) or seen
+            assert link.startswith("https://") and rule
+
+
+def test_the_reference_table_has_every_rule():
+    text = (ROOT / "skills/compliance-manager-agent/references/clock-table.md").read_text()
+    for rows in ck.RULES.values():
+        for what, dur, rule, link, seen in rows:
+            assert link in text, link
+
+
+def test_worked_example_shows_what_the_script_prints():
+    text = (ROOT / "skills/compliance-manager-agent/references/worked-example.md").read_text()
+    assert _run("--event", "breach", "--regimes", "eu,in,ca", *START)[1].strip() in text
