@@ -170,3 +170,40 @@ def test_the_reference_table_has_every_rule():
 def test_worked_example_shows_what_the_script_prints():
     text = (ROOT / "skills/compliance-manager-agent/references/worked-example.md").read_text()
     assert _run("--event", "breach", "--regimes", "eu,in,ca", *START)[1].strip() in text
+
+
+def test_a_start_with_its_own_offset_is_still_shown_in_the_zone_you_gave():
+    code, out = _run("72h", "--start", "2026/03/04 14:05+00:00", "--tz", "Asia/Kolkata")
+    assert code == 0 and "deadline Sat 07 Mar 2026 14:05 UTC | Sat 07 Mar 2026 19:35 IST" in out, out
+    same = _run("30d", *START)[1]  # the clocks change in between: the zone decides, not the offset
+    assert _run("30d", "--start", "2026/03/04 14:05+00:00", "--tz", "Europe/London")[1] == same
+    code, out = _run("72h", "--start", "2026/03/04 14:05+00:00", "--tz", "Nowhere/Bad")
+    assert code == 2 and "Europe/London" in out, out
+    assert "14:05 UTC+05:30" in _run("72h", "--start", "2026/03/04 14:05+05:30")[1]  # no zone given: as you wrote it
+
+
+def _with_profile(raw, *args):
+    import os, tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        p = os.path.join(tmp, "profile.md")
+        with open(p, "wb") as fh:
+            fh.write(raw)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = ck.main([*args, "--profile", p])
+        return code, buf.getvalue()
+
+
+def test_a_target_in_the_profile_that_is_not_a_number_is_said():
+    for bad in ("25%", "0,25", "half"):
+        code, out = _with_profile(f"internal_target: {bad}\n".encode(), "4d", *START)
+        assert code == 2 and "NOTHING CALCULATED" in out and bad in out, (bad, out)
+    assert "internal target Thu 05 Mar" in _with_profile(b"internal_target: 0.25\n", "4d", *START)[1]
+    assert _with_profile(b"internal_target: 25%\n", "4d", *START, "--target", "0.5")[0] == 0
+
+
+def test_a_profile_saved_by_a_windows_editor_is_read_or_refused():
+    args = ("4d", "--start", "2026/07/04 00:00")
+    assert "CEST" in _with_profile(b"\xef\xbb\xbftimezone: Europe/Berlin\n", *args)[1]
+    code, out = _with_profile("timezone: Europe/Berlin\n".encode("utf-16"), *args)
+    assert code == 2 and "UTF-8" in out, out

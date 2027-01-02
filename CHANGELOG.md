@@ -2,6 +2,12 @@
 
 All notable changes to Compliance manager are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- Fixed: `clock.py` ignored `--tz` when the start time had its own offset, such as `14:05+00:00`. The local time was missing and a deadline in days could be an hour off after a clock change. It uses the zone you give now.
+- Fixed: an `internal_target` in the profile that is not a number, such as `25%`, was replaced by 0.5 without a word. It stops now and says so.
+- Fixed: a profile saved with a byte order mark lost its first line, so the time zone could fall back to UTC without a word. It is read now. A profile that is not UTF-8 stops the run with the reason.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

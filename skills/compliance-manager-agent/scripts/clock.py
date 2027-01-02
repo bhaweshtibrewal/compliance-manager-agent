@@ -75,12 +75,14 @@ def load_profile(path, member=MEMBER):
     folder = os.path.dirname(os.path.abspath(path))
     for p in (path, os.path.join(folder, member + ".md")):
         try:
-            with open(p, encoding="utf-8") as fh:
+            with open(p, encoding="utf-8-sig") as fh:
                 for line in fh:
                     m = re.match(r"^([a-z][a-z0-9_]*):[ \t]*(.*?)\s*$", line)
                     if m and m.group(2):
                         facts[m.group(1)] = m.group(2)
-        except (OSError, UnicodeDecodeError):
+        except UnicodeDecodeError:
+            raise Stop(f"{p} is not UTF-8 text, so your time zone in it was not read. Save it as UTF-8.") from None
+        except OSError:
             continue
     return facts
 
@@ -101,7 +103,7 @@ def zone(name: str) -> ZoneInfo:
         raise Stop(f'--tz "{name}" is not a zone this computer knows. Write it like Europe/London or Asia/Kolkata. Short names like IST mean several places.') from None
 
 
-def parse_start(text: str, tz: str) -> datetime:
+def parse_start(text: str, tz: str | None) -> datetime:
     t = text.strip().replace("/", "-").replace(" ", "T", 1)
     try:
         if not re.match(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", t):
@@ -110,8 +112,8 @@ def parse_start(text: str, tz: str) -> datetime:
     except ValueError:
         raise Stop(f'--start "{text}" is not clear. Write year, month, day and a 24-hour time: "2026/03/04 14:05".') from None
     if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=zone(tz))
-    return dt
+        return dt.replace(tzinfo=zone("UTC" if tz is None else tz))
+    return dt if tz is None else dt.astimezone(zone(tz))
 
 
 def add_months(dt: datetime, n: int) -> datetime:
@@ -157,10 +159,13 @@ def main(argv=None) -> int:
     ap.add_argument("--target", type=float, default=None, help="internal target as a share of the time (profile key internal_target, default 0.5)")
     ap.add_argument("--profile", default=".crew/profile.md", help="crew profile with project facts (default .crew/profile.md; a missing file is fine)")
     a = ap.parse_args(argv)
-    facts = load_profile(a.profile)
-    a.tz = _pick(a.tz, facts, "timezone", str, "UTC")
-    a.target = _pick(a.target, facts, "internal_target", float, 0.5)
     try:
+        facts = load_profile(a.profile) if a.tz is None or a.target is None else {}
+        a.tz = _pick(a.tz, facts, "timezone", str, None)
+        try:
+            a.target = float(_pick(a.target, facts, "internal_target", str, 0.5))
+        except ValueError:
+            raise Stop(f'internal_target "{facts["internal_target"]}" in the profile is not a number. Write 0.5 for half of the time.') from None
         if not 0 < a.target <= 1:
             raise Stop(f"the internal target is {a.target:g}. It has to be above 0 and at most 1. Write 0.5 for half of the time.")
         event = (a.event or "").strip().lower()
